@@ -76,7 +76,7 @@ Search used:
 index=main sourcetype=linux_secure "Failed password"
 | rex "from (?<src_ip>\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})"
 | stats count by src_ip
-| where count > 4
+| where count > 3
 ```
 
 **🎚️ Tuning the threshold.** The first attack logged 5 failed attempts, so the
