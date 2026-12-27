@@ -47,18 +47,18 @@ by reviewing the SSH authentication logs.
 
 **💀 Attack (from Kali)** — Hydra recovers the password:
 
-![Hydra brute-force finds the password](Hydra_attack.png)
+![Hydra brute-force finds the password](screenshots/Hydra_attack.png)
 
 **🔎 Detection (on troy)** — failed logins, all from the same source IP, followed
 by a success:
 
-![Failed SSH logins in auth.log](auth-log-failed.png)
+![Failed SSH logins in auth.log](screenshots/auth-log-failed.png)
 
 **📊 Detection logic** — count failed logins per source IP:
 
-![Failed attempts counted by source IP](failed-count-by-ip.png)
+![Failed attempts counted by source IP](screenshots/failed-count-by-ip.png)
 
-📄 Full write-up: [incident-report-ssh-bruteforce.md](incident-report-ssh-bruteforce.md)
+📄 Full write-up: [reports/incident-report-ssh-bruteforce.md](reports/incident-report-ssh-bruteforce.md)
 
 ## 🚨 Scenario 2 — Brute-force detection in a SIEM (Splunk)
 
@@ -68,7 +68,7 @@ logins per source IP and raises an alert when one IP crosses the threshold.
 
 **🔎 Detection search** — failed logins per source IP, above the threshold:
 
-![Splunk search: failed logins per IP](splunk-search.png)
+![Splunk search: failed logins per IP](screenshots/splunk-search.png)
 
 Search used:
 
@@ -88,14 +88,14 @@ environment is a normal part of the job.
 
 **⚙️ Alert configuration** — scheduled every 5 minutes, triggers on any result:
 
-![Splunk alert configuration](splunk-alert-config.png)
+![Splunk alert configuration](screenshots/splunk-alert-config.png)
 
 **🚨 Alert fired** — with the tuned threshold, the SIEM raised the alert on its
 own, with no manual review:
 
-![Splunk triggered alert](splunk-alert-fired.png)
+![Splunk triggered alert](screenshots/splunk-alert-fired.png)
 
-📄 Full write-up: [incident-report-siem-alert.md](incident-report-siem-alert.md)
+📄 Full write-up: [reports/incident-report-siem-alert.md](reports/incident-report-siem-alert.md)
 
 ## ⚠️ Disclaimer
 
